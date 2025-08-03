@@ -1,0 +1,32 @@
+{
+  "name": "basb-startup-stack-frontend",
+  "version": "1.0.0",
+  "description": "Startup Stack Modern NextJS Frontend with NextAuth",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^14.0.0",
+    "react": "^18.0.0", 
+    "react-dom": "^18.0.0",
+    "next-auth": "^4.24.0",
+    "axios": "^1.5.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "typescript": "^5.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "eslint-config-next": "^14.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0"
+  },
+  "keywords": ["nextjs", "react", "startup-stack", "nextauth", "typescript", "auth"],
+  "author": "Build-A-Server-Burger",
+  "license": "MIT"
+} 

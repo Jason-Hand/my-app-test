@@ -1,0 +1,23 @@
+{
+  "burger_id": 7,
+  "burger_name": "Startup Stack",
+  "build_type": "start",
+  "doc_version": "1.0",
+  "generated_at": "2025-08-03T05:34:00.711022+00:00",
+  "stack": {
+    "frontend": null,
+    "backend": null,
+    "database": null,
+    "worker": null
+  },
+  "urls": {
+    "dev_frontend": "http://localhost:3000",
+    "dev_backend": "http://localhost:8000",
+    "production": "https://3.81.31.238"
+  },
+  "meta": {
+    "agent_compatible": true,
+    "basb_version": "1.0",
+    "documentation_complete": true
+  }
+}

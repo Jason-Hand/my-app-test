@@ -1,0 +1,59 @@
+# Startup Stack - Development Configuration
+# Optimized for hot reload and development workflow
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules  # Preserve container's node_modules
+      - /app/.next  # Preserve Next.js cache
+    environment:
+      - NODE_ENV=development
+      - WATCHPACK_POLLING=true  # Enable file watching in containers
+      - CHOKIDAR_USEPOLLING=true  # Enable hot reload
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - NODE_ENV=development
+      - ENV=development
+      - DEBUG=true
+      - DATABASE_URL=postgresql://postgres:password@database:5432/startup_stack_db
+    depends_on:
+      - database
+    restart: unless-stopped
+
+  database:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=startup_stack_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    driver: bridge

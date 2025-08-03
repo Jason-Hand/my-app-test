@@ -1,0 +1,39 @@
+{
+  "project": {
+    "name": "Startup Stack",
+    "burger_id": 7,
+    "chef_special": "",
+    "type": "chef_special"
+  },
+  "server": {
+    "ip": "3.81.31.238",
+    "user": "ubuntu",
+    "ssh_key": "~/.ssh/serverburger-1-7.pem",
+    "remote_path": "/opt/basb/app"
+  },
+  "services": {
+    "frontend": {
+      "technology": "Next.js 14",
+      "port": 3000,
+      "health_check": "http://localhost:3000/"    },    "backend": {
+      "technology": "FastAPI",
+      "port": 8000,
+      "health_check": "http://localhost:8000/health"    },    "database": {
+      "technology": "PostgreSQL 15",
+      "port": 5432    }  },
+  "deployment": {
+    "build_command": "docker-compose build",
+    "start_command": "docker-compose up -d",
+    "stop_command": "docker-compose down",
+    "health_wait_seconds": 10,
+    "exclude_patterns": [
+      ".git/",
+      "node_modules/",
+      ".env.local",
+      ".DS_Store",
+      "*.log"
+    ]
+  },
+  "urls": {
+    "frontend": "http://3.81.31.238:3000",    "backend": "http://3.81.31.238:8000",  }
+} 
